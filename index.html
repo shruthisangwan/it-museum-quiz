@@ -4,1171 +4,1083 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IT Museum - The Tech Quiz</title>
+<title>IT Museum | Tech Challenge</title>
 
 <style>
-* { box-sizing: border-box; }
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+    --bg: #080b18;
+    --panel: #11172a;
+    --panel2: #171e35;
+    --purple: #8b5cf6;
+    --blue: #38bdf8;
+    --gold: #fbbf24;
+    --text: #f3f4f8;
+    --muted: #9ca7c3;
+    --green: #22c55e;
+    --red: #f43f5e;
+}
+
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
-    background: radial-gradient(circle at top, #14264c, #060b18 70%);
-    color: white;
     min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 10% 10%, rgba(91,65,190,.20), transparent 40%),
+        radial-gradient(ellipse at 90% 80%, rgba(20,130,200,.12), transparent 40%),
+        var(--bg);
 }
 
-button { cursor: pointer; font-family: inherit; }
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
 
-header {
-    text-align: center;
-    padding: 20px 15px;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+button:disabled {
+    cursor: not-allowed;
+}
+
+.wrapper {
+    width: min(940px, 94%);
+    margin: auto;
+    padding: 30px 0 45px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    gap: 10px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .logo {
-    color: #f5c542;
-    font-size: 13px;
-    letter-spacing: 4px;
-    font-weight: bold;
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    box-shadow: 0 0 24px #7c3aed44;
 }
 
-header h1 {
-    font-size: clamp(28px, 5vw, 48px);
-    margin: 10px 0;
-    letter-spacing: 2px;
+.brand h2 {
+    margin: 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 18px;
 }
 
-header p {
-    color: #a9b7d0;
-    font-size: 13px;
-    letter-spacing: 2px;
+.brand small {
+    color: var(--muted);
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
 }
 
-.container {
-    width: min(900px, 94%);
-    margin: 30px auto;
-}
-
-.panel {
-    background: rgba(13, 23, 45, 0.95);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 20px;
-    padding: 30px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-}
-
-.hidden { display: none !important; }
-
-.start-screen { text-align: center; }
-
-.start-screen h2 {
-    font-size: 35px;
-    color: #f5c542;
-}
-
-.start-screen p {
-    color: #b8c5dd;
-    line-height: 1.7;
-}
-
-.start-icon {
-    font-size: 75px;
-    margin: 15px;
-}
-
-.main-btn {
-    background: linear-gradient(135deg, #f5c542, #ff9d32);
-    color: #111827;
-    border: none;
-    padding: 16px 30px;
-    border-radius: 12px;
-    font-weight: bold;
-    font-size: 16px;
-    margin-top: 20px;
-    transition: 0.2s;
-}
-
-.main-btn:hover { transform: scale(1.04); }
-
-.stats {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 25px;
-    flex-wrap: wrap;
-}
-
-.stat {
-    background: #111d36;
-    border: 1px solid #283b5d;
-    padding: 15px;
-    border-radius: 12px;
-    flex: 1;
-    text-align: center;
-    min-width: 120px;
-}
-
-.stat-label {
-    color: #91a3c4;
+.live {
+    color: #86efac;
+    background: #123025;
+    border: 1px solid #23543b;
+    padding: 8px 13px;
+    border-radius: 50px;
     font-size: 12px;
-    letter-spacing: 2px;
 }
 
-.stat-value {
-    font-size: 24px;
-    font-weight: bold;
-    margin-top: 8px;
-    color: #f5c542;
+.hero {
+    text-align: center;
+    padding: 35px 15px 25px;
 }
 
-.progress-container {
-    height: 8px;
-    background: #25334c;
-    border-radius: 10px;
-    margin-bottom: 25px;
-    overflow: hidden;
-}
-
-.progress-bar {
-    height: 100%;
-    background: linear-gradient(90deg, #a855f7, #f5c542);
-    width: 0%;
-    transition: width 0.4s;
-}
-
-.question-number {
-    color: #f5c542;
-    font-size: 13px;
-    letter-spacing: 3px;
+.tag {
+    display: inline-block;
+    border: 1px solid #40356e;
+    background: #1d163b;
+    color: #c4b5fd;
+    padding: 8px 13px;
+    border-radius: 50px;
+    font-size: 12px;
+    letter-spacing: 1px;
     margin-bottom: 15px;
 }
 
-.question {
-    font-size: clamp(20px, 3vw, 27px);
-    line-height: 1.5;
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(35px, 6vw, 66px);
+    line-height: 1.05;
+    margin: 5px 0 15px;
+    letter-spacing: -2px;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #c4b5fd, #60a5fa, #f0abfc);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 520px;
+    margin: auto;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.stat {
+    background: linear-gradient(145deg, #151b30, #0f1425);
+    border: 1px solid #252d48;
+    border-radius: 17px;
+    padding: 18px 12px;
+    text-align: center;
+}
+
+.stat strong {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 24px;
+    display: block;
+    color: #c4b5fd;
+}
+
+.stat small {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 7px;
+    display: block;
+}
+
+.card {
+    background: linear-gradient(145deg, rgba(23,30,53,.97), rgba(14,19,34,.97));
+    border: 1px solid #2a3553;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 20px 70px #00000033;
+}
+
+.start-card {
+    text-align: center;
+    padding: 38px 28px;
+}
+
+.start-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.start-card h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 28px;
+    margin: 10px 0;
+}
+
+.start-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 540px;
+    margin: 12px auto 25px;
+}
+
+.primary {
+    background: linear-gradient(100deg, #7c3aed, #2563eb);
+    border: 0;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 13px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: .2s;
+    box-shadow: 0 8px 25px #6d28d933;
+}
+
+.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px #6d28d955;
+}
+
+.secondary {
+    background: #1b2340;
+    border: 1px solid #34405f;
+    color: white;
+    padding: 12px 17px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.secondary:hover {
+    background: #293453;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.quiz-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.counter {
+    color: #c4b5fd;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.score {
+    border: 1px solid #493b6b;
+    background: #241b42;
+    color: #e9d5ff;
+    border-radius: 12px;
+    padding: 9px 13px;
+    font-size: 13px;
+}
+
+.progress {
+    height: 7px;
+    background: #252d46;
+    border-radius: 30px;
+    overflow: hidden;
     margin-bottom: 25px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #8b5cf6, #38bdf8);
+    transition: width .35s;
+    border-radius: 30px;
+}
+
+.question {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(20px, 4vw, 29px);
+    line-height: 1.45;
+    margin: 10px 0 25px;
 }
 
 .options {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 15px;
+    gap: 13px;
 }
 
 .option {
-    background: #172642;
-    border: 2px solid #2b3e60;
-    color: white;
-    padding: 18px;
-    border-radius: 13px;
-    font-size: 16px;
+    background: #161e35;
+    border: 1px solid #2e3a58;
+    color: var(--text);
+    border-radius: 15px;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
     text-align: left;
-    transition: 0.2s;
+    min-height: 72px;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: .2s;
 }
 
 .option:hover:not(:disabled) {
-    border-color: #f5c542;
-    background: #203453;
+    border-color: #8b5cf6;
+    background: #202747;
+    transform: translateY(-2px);
 }
 
-.option:disabled { cursor: default; }
+.letter {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #27304b;
+    color: #c4b5fd;
+    border-radius: 10px;
+    font-weight: 700;
+}
 
 .option.correct {
-    background: #14532d;
+    background: #113a2b;
     border-color: #22c55e;
 }
 
+.option.correct .letter {
+    background: #22c55e;
+    color: #052e16;
+}
+
 .option.wrong {
-    background: #7f1d1d;
-    border-color: #ef4444;
+    background: #421c2a;
+    border-color: #f43f5e;
 }
 
-.option.removed { visibility: hidden; }
-
-.lifelines {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    margin-top: 25px;
-    flex-wrap: wrap;
-}
-
-.life-btn {
-    background: #312454;
+.option.wrong .letter {
+    background: #f43f5e;
     color: white;
-    border: 1px solid #8056d8;
-    padding: 12px 18px;
-    border-radius: 10px;
-    font-weight: bold;
-    transition: 0.2s;
 }
 
-.life-btn:hover:not(:disabled) { background: #49357b; }
-
-.life-btn:disabled {
-    opacity: 0.4;
-    cursor: default;
-}
-
-.hint-box {
-    background: #33274c;
-    border: 1px solid #a78bfa;
-    border-radius: 10px;
-    padding: 15px;
-    margin-top: 20px;
-    color: #e9d5ff;
-    line-height: 1.5;
+.option.removed {
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .feedback {
     margin-top: 20px;
-    padding: 15px;
-    border-radius: 10px;
-    font-weight: bold;
-    text-align: center;
-    font-size: 17px;
+    padding: 15px 17px;
+    border-radius: 14px;
+    line-height: 1.6;
+    font-size: 14px;
+    display: none;
 }
 
-.feedback.correct-feedback {
-    background: #14532d;
+.feedback.show {
+    display: block;
+    animation: fadeIn .3s;
+}
+
+.feedback.good {
+    border: 1px solid #247a4d;
+    background: #123527;
     color: #bbf7d0;
 }
 
-.feedback.wrong-feedback {
-    background: #7f1d1d;
-    color: #fecaca;
+.feedback.bad {
+    border: 1px solid #88334b;
+    background: #381b29;
+    color: #fecdd3;
 }
 
-.next-container { text-align: center; }
-
-.next-btn {
-    background: #f5c542;
-    color: #111827;
-    border: none;
-    padding: 15px 30px;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
-    margin-top: 20px;
+.feedback.neutral {
+    border: 1px solid #554483;
+    background: #241c3e;
+    color: #ddd6fe;
 }
 
-.result-screen { text-align: center; }
+.lifelines {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
 
-.result-screen h2 {
-    font-size: 40px;
+.life {
+    flex: 1;
+    min-width: 110px;
+    padding: 12px;
+    background: #171e35;
+    border: 1px solid #35415f;
+    color: #dbe4ff;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.life:hover:not(:disabled) {
+    border-color: #8b5cf6;
+    background: #242b4b;
+}
+
+.life:disabled {
+    opacity: .35;
+    text-decoration: line-through;
+}
+
+.next-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 22px;
+}
+
+.result {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.result-emoji {
+    font-size: 70px;
     margin-bottom: 10px;
 }
 
-.result-screen .score {
-    font-size: 65px;
-    color: #f5c542;
-    font-weight: bold;
-    margin: 20px;
+.result h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 38px;
+    margin: 10px;
 }
 
-.result-screen p {
-    color: #b8c5dd;
-    line-height: 1.6;
+.result p {
+    color: var(--muted);
+    line-height: 1.7;
 }
 
-.result-message {
-    font-size: 22px;
-    margin-top: 15px;
-    font-weight: bold;
+.result-score {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 55px;
+    color: #c4b5fd;
+    margin: 25px 0;
 }
 
-.vote-box {
-    margin-top: 20px;
-    background: #182744;
-    border-radius: 12px;
-    padding: 20px;
+.result-score small {
+    font-size: 20px;
+    color: var(--muted);
 }
 
-.vote-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 12px 0 6px;
-    font-size: 14px;
-}
-
-.vote-track {
-    background: #263752;
-    height: 12px;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.vote-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #a855f7, #f5c542);
-    border-radius: 10px;
-}
-
-footer {
+.footer {
     text-align: center;
-    color: #64748b;
-    padding: 20px;
+    color: #68738f;
     font-size: 12px;
+    padding-top: 28px;
+    letter-spacing: .6px;
 }
 
-@media (max-width: 600px) {
-    .panel { padding: 20px; }
-    .options { grid-template-columns: 1fr; }
-    .stats { gap: 8px; }
-    .stat { padding: 10px; }
-    .stat-value { font-size: 20px; }
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:650px) {
+    .wrapper {
+        width: 94%;
+        padding-top: 18px;
+    }
+
+    .hero {
+        padding: 22px 5px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .card {
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .options {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .option {
+        min-height: 64px;
+        padding: 14px;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 14px 8px;
+    }
+
+    .stat strong {
+        font-size: 20px;
+    }
+
+    .life {
+        min-width: 90px;
+        padding: 11px 7px;
+        font-size: 12px;
+    }
+
+    .result h2 {
+        font-size: 30px;
+    }
+
+    .result-score {
+        font-size: 45px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">CHRIST UNIVERSITY • IT MUSEUM</div>
-    <h1>THE TECH QUIZ</h1>
-    <p>TEST YOUR TECH KNOWLEDGE</p>
-</header>
+<div class="wrapper">
 
-<div class="container">
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo">⚡</div>
+            <div>
+                <h2>IT MUSEUM</h2>
+                <small>INTERACTIVE EXPERIENCE</small>
+            </div>
+        </div>
+        <div class="live">● GAME ACTIVE</div>
+    </header>
 
-<div id="startScreen" class="panel start-screen">
-
-    <div class="start-icon">🧠</div>
-
-    <h2>Are You Tech Smart?</h2>
-
-    <p>
-        Welcome to the IT Museum Tech Challenge!
-        <br>
-        Answer 15 questions and test your knowledge
-        about technology, innovation and the digital world.
-    </p>
-
-    <p>
-        <b>13–15 correct = PASS</b><br>
-        <b>7–12 correct = ALMOST</b><br>
-        <b>0–6 correct = FAIL</b>
-    </p>
-
-    <button class="main-btn" onclick="startGame()">
-        START CHALLENGE
-    </button>
-
-</div>
-
-
-<div id="quizScreen" class="panel hidden">
+    <section class="hero">
+        <div class="tag">✦ THE ULTIMATE TECH CHALLENGE ✦</div>
+        <h1>Think. Decode.<br><span>Challenge Yourself.</span></h1>
+        <p>
+            Technology is everywhere. But how much do you really know?
+            Put your logic, digital knowledge and curiosity to the test.
+        </p>
+    </section>
 
     <div class="stats">
-
         <div class="stat">
-            <div class="stat-label">QUESTION</div>
-            <div class="stat-value" id="questionCount">1/15</div>
+            <strong>15</strong>
+            <small>QUESTIONS</small>
+        </div>
+        <div class="stat">
+            <strong>3</strong>
+            <small>LIFELINES</small>
+        </div>
+        <div class="stat">
+            <strong>13/15</strong>
+            <small>PASS SCORE</small>
+        </div>
+    </div>
+
+    <!-- START SCREEN -->
+
+    <section class="card start-card" id="startScreen">
+        <span class="start-icon">🧠</span>
+        <h2>Ready for the challenge?</h2>
+        <p>
+            15 questions. Four options. Three lifelines.
+            Can you prove that you're a tech thinker?
+        </p>
+        <button class="primary" onclick="startGame()">
+            START CHALLENGE &nbsp;→
+        </button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+
+    <section class="card hidden" id="quizScreen">
+
+        <div class="quiz-top">
+            <div class="counter" id="counter">QUESTION 1 / 15</div>
+            <div class="score">✦ SCORE: <span id="score">0</span></div>
         </div>
 
-        <div class="stat">
-            <div class="stat-label">SCORE</div>
-            <div class="stat-value" id="score">0</div>
+        <div class="progress">
+            <div class="progress-fill" id="progress"></div>
         </div>
 
-        <div class="stat">
-            <div class="stat-label">CORRECT</div>
-            <div class="stat-value" id="correctCount">0</div>
+        <div class="question" id="question"></div>
+
+        <div class="options" id="options"></div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <div class="lifelines">
+            <button class="life" id="fiftyBtn" onclick="useFifty()">◐ 50:50</button>
+            <button class="life" id="hintBtn" onclick="useHint()">💡 Hint</button>
+            <button class="life" id="audienceBtn" onclick="useAudience()">👥 Audience</button>
         </div>
 
-    </div>
+        <div class="next-row">
+            <button class="primary hidden" id="nextBtn" onclick="nextQuestion()">
+                NEXT QUESTION →
+            </button>
+        </div>
 
-    <div class="progress-container">
-        <div class="progress-bar" id="progressBar"></div>
-    </div>
+    </section>
 
-    <div class="question-number" id="questionNumber">
-        QUESTION 01
-    </div>
+    <!-- RESULT SCREEN -->
 
-    <div class="question" id="questionText"></div>
+    <section class="card result hidden" id="resultScreen">
+        <div class="result-emoji" id="resultEmoji"></div>
+        <h2 id="resultTitle"></h2>
+        <p id="resultMessage"></p>
+        <div class="result-score">
+            <span id="finalScore">0</span><small> / 15</small>
+        </div>
+        <button class="primary" onclick="startGame()">PLAY AGAIN ↻</button>
+    </section>
 
-    <div class="options" id="optionsContainer"></div>
-
-    <div id="hintBox" class="hint-box hidden"></div>
-
-    <div id="feedback" class="feedback hidden"></div>
-
-    <div class="lifelines">
-
-        <button class="life-btn" id="fiftyBtn" onclick="useFifty()">
-            50 : 50
-        </button>
-
-        <button class="life-btn" id="hintBtn" onclick="useHint()">
-            HINT
-        </button>
-
-        <button class="life-btn" id="audienceBtn" onclick="useAudience()">
-            AUDIENCE
-        </button>
-
-    </div>
-
-    <div id="voteBox" class="vote-box hidden"></div>
-
-    <div class="next-container">
-
-        <button id="nextBtn" class="next-btn hidden"
-        onclick="nextQuestion()">
-            NEXT QUESTION
-        </button>
-
+    <div class="footer">
+        CHRIST UNIVERSITY · IT MUSEUM · EXPLORE THE WORLD OF TECHNOLOGY
     </div>
 
 </div>
-
-
-<div id="resultScreen" class="panel result-screen hidden">
-
-    <div class="start-icon" id="resultIcon">🏆</div>
-
-    <h2 id="resultTitle">RESULT</h2>
-
-    <div class="score" id="finalScore">0/15</div>
-
-    <div class="result-message" id="resultMessage"></div>
-
-    <p id="resultDescription"></p>
-
-    <button class="main-btn" onclick="startGame()">
-        PLAY AGAIN
-    </button>
-
-</div>
-
-</div>
-
-<footer>
-    IT MUSEUM • CHRIST UNIVERSITY
-</footer>
-
 
 <script>
 
-// ========================================
-// QUESTION BANK - 30 QUESTIONS
-// ========================================
+const bank = [
 
-const questions = [
+{
+q:"A website shows a padlock symbol in its address bar. What does it primarily indicate?",
+a:["The website is completely trustworthy","The connection is encrypted","The website cannot contain viruses","The website is owned by a government"],
+c:1,
+h:"It protects data while it travels between your browser and the website.",
+e:"HTTPS helps encrypt the connection, but it does not guarantee that a website itself is honest or safe."
+},
 
-    // INDIAN TECHNOLOGY
+{
+q:"Someone uses the same password for their email and shopping account. One website suffers a data leak. Why is this dangerous?",
+a:["The password becomes shorter","The email account could also be accessed using the leaked password","The phone automatically resets","The internet connection becomes public"],
+c:1,
+h:"Think about what happens if an attacker tries the leaked password on another website.",
+e:"Password reuse allows attackers to try leaked credentials on other services, a technique known as credential stuffing."
+},
 
-    {
-        question: "Which organisation developed India's PARAM series of supercomputers?",
-        options: ["DRDO", "C-DAC", "ISRO", "Infosys"],
-        answer: 1,
-        hint: "It is a centre for advanced computing in India."
-    },
+{
+q:"Which situation is the best example of phishing?",
+a:["A computer updates its operating system","A message impersonates your bank and asks you to verify your password using a link","A website uses cookies","A phone automatically connects to Wi-Fi"],
+c:1,
+h:"The attacker pretends to be someone trustworthy to obtain information.",
+e:"Phishing uses deception, often through fake emails, messages or websites, to steal information."
+},
 
-    {
-        question: "Which Indian system enables instant bank-to-bank digital payments using mobile apps?",
-        options: ["UPI", "VGA", "HTML", "FTP"],
-        answer: 0,
-        hint: "People commonly use it by scanning QR codes."
-    },
+{
+q:"An AI chatbot gives a confident answer that turns out to be false. What is this commonly called?",
+a:["Encryption","AI hallucination","Cloud storage","Data compression"],
+c:1,
+h:"The AI generates something that sounds plausible but isn't supported by reality.",
+e:"An AI hallucination is an incorrect or fabricated output presented as though it were accurate."
+},
 
-    {
-        question: "What is the name of India's satellite-based navigation system?",
-        options: ["Galileo", "GPS", "NavIC", "Bluetooth"],
-        answer: 2,
-        hint: "It is India's own regional navigation system."
-    },
+{
+q:"Why might two people connected to the same Wi-Fi network experience different internet speeds?",
+a:["Every device receives exactly the same speed","Device capabilities, interference and network activity can differ","Wi-Fi only works on one device at a time","Their devices must have different operating systems"],
+c:1,
+h:"Consider interference, hardware, distance and how much bandwidth each device uses.",
+e:"Wi-Fi performance depends on signal quality, device hardware, interference and network congestion."
+},
 
-    {
-        question: "What was the name of an early indigenous computer developed at TIFR in India?",
-        options: ["TIFRAC", "PARAM 8000", "Aryabhata", "Shakti"],
-        answer: 0,
-        hint: "Its name is associated with the Tata Institute of Fundamental Research."
-    },
+{
+q:"What is the main purpose of a firewall?",
+a:["Increase screen brightness","Monitor and control network traffic according to security rules","Replace the operating system","Automatically repair broken hardware"],
+c:1,
+h:"Think of it as a gatekeeper for network connections.",
+e:"A firewall filters network traffic based on rules to help prevent unauthorized connections."
+},
 
-    {
-        question: "Which IIT led the SHAKTI processor initiative based on RISC-V?",
-        options: ["IIT Delhi", "IIT Madras", "IIT Bombay", "IIT Kanpur"],
-        answer: 1,
-        hint: "This IIT is located in Chennai."
-    },
+{
+q:"Why is a QR code placed on a public poster potentially risky?",
+a:["QR codes always damage phones","The code may lead to a fake or malicious website","QR codes cannot contain links","Scanning always downloads an app"],
+c:1,
+h:"The code hides its destination until you scan it.",
+e:"QR codes can direct people to phishing sites or unsafe destinations, so check the link before proceeding."
+},
 
-    {
-        question: "Which Indian organisation is responsible for many of India's space missions?",
-        options: ["ISRO", "C-DAC", "NITI Aayog", "NASSCOM"],
-        answer: 0,
-        hint: "It launched missions such as Chandrayaan."
-    },
+{
+q:"What does two-factor authentication add to a password?",
+a:["A second method of verifying identity","A second username","A faster internet connection","A duplicate account"],
+c:0,
+h:"It requires something additional beyond the password.",
+e:"Two-factor authentication combines two different types of authentication, making account access harder to compromise."
+},
 
-    {
-        question: "Which Indian mission successfully landed near the Moon's south polar region in 2023?",
-        options: ["Mangalyaan", "Chandrayaan-1", "Chandrayaan-3", "Aditya-L1"],
-        answer: 2,
-        hint: "Its lander was named Vikram."
-    },
+{
+q:"A computer has 8 GB RAM. Several large applications are open and it becomes slow. Why?",
+a:["RAM is used for active programs and may become insufficient","The keyboard has too many keys","The monitor is too large","The computer automatically loses its processor"],
+c:0,
+h:"RAM temporarily holds data that running programs need.",
+e:"When available RAM becomes insufficient, the system may use slower storage as virtual memory, which can reduce performance."
+},
 
-    {
-        question: "Which Indian technology platform is widely used for digital identity authentication?",
-        options: ["Aadhaar", "NavIC", "PARAM", "BHIM"],
-        answer: 0,
-        hint: "It is associated with a unique identification number."
-    },
+{
+q:"What is the primary difference between RAM and storage?",
+a:["RAM stores files permanently","Storage is temporary and RAM is permanent","RAM holds working data while storage keeps data for longer-term use","They are identical"],
+c:2,
+h:"Think about what happens to each one when the device is switched off.",
+e:"RAM is volatile working memory, while SSDs and HDDs retain data when the device is powered off."
+},
 
-    {
-        question: "Which Indian digital payment app was launched by NPCI to support UPI payments?",
-        options: ["BHIM", "Paint", "Notepad", "Google Earth"],
-        answer: 0,
-        hint: "Its name is inspired by Bharat Interface for Money."
-    },
+{
+q:"Why can an SSD generally load files faster than a traditional HDD?",
+a:["An SSD uses spinning disks","An SSD has no moving mechanical parts and accesses data electronically","An SSD always has more storage","An SSD uses the internet to load files"],
+c:1,
+h:"Consider how a traditional hard drive physically finds data.",
+e:"SSDs use flash memory and have no mechanical moving parts, allowing much faster access to data."
+},
 
-    {
-        question: "What does SHAKTI refer to in Indian computing?",
-        options: [
-            "A processor initiative",
-            "A satellite",
-            "A mobile payment card",
-            "A web browser"
-        ],
-        answer: 0,
-        hint: "It is related to the design of computer chips."
-    },
+{
+q:"What happens when you use a search engine and click a result?",
+a:["Your computer automatically deletes its files","Your browser requests the selected webpage from a server","The search engine permanently saves the webpage to RAM","Your device changes its operating system"],
+c:1,
+h:"Think about how your browser communicates with the computer hosting the website.",
+e:"The browser sends a request to the website's server, which responds with the content."
+},
 
-    {
-        question: "Which Indian platform helps citizens store and access digital documents?",
-        options: ["DigiLocker", "NavIC", "PARAM", "Bluetooth"],
-        answer: 0,
-        hint: "It is a digital document wallet."
-    },
+{
+q:"What is the purpose of a DNS service when you enter a website name?",
+a:["It translates domain names into IP addresses","It encrypts every file on the computer","It creates passwords","It physically connects the computer to a router"],
+c:0,
+h:"Computers need numerical network addresses to locate servers.",
+e:"DNS helps resolve domain names such as example.com to IP addresses."
+},
 
-    {
-        question: "Which organisation created the Aadhaar identification system?",
-        options: ["UIDAI", "ISRO", "C-DAC", "DRDO"],
-        answer: 0,
-        hint: "It stands for Unique Identification Authority of India."
-    },
+{
+q:"Why is an operating system necessary for most computers?",
+a:["It manages hardware and provides services for applications","It only controls the internet","It replaces every application","It makes the computer physically larger"],
+c:0,
+h:"It coordinates the device's hardware, software and resources.",
+e:"An operating system manages resources such as memory, processes, devices and files."
+},
 
-    {
-        question: "What is the main purpose of India's CoWIN platform?",
-        options: [
-            "Online gaming",
-            "Managing vaccination records and appointments",
-            "Space exploration",
-            "Banking"
-        ],
-        answer: 1,
-        hint: "It was widely used during the COVID-19 vaccination programme."
-    },
+{
+q:"Which situation is an example of cloud computing?",
+a:["Saving a file only on a USB drive","Using an online service to store and access files from different devices","Changing your screen wallpaper","Installing a keyboard"],
+c:1,
+h:"The computing or storage resources are accessed through a network.",
+e:"Cloud services provide computing, storage or applications over a network, often the internet."
+},
 
-    {
-        question: "Which Indian technology initiative provides a platform for digital commerce networks?",
-        options: ["ONDC", "VGA", "BIOS", "Bluetooth"],
-        answer: 0,
-        hint: "It stands for Open Network for Digital Commerce."
-    },
+{
+q:"Why should software updates not be ignored?",
+a:["They only change the wallpaper","They can fix security vulnerabilities, bugs and improve functionality","They always delete every file","They stop all internet connections"],
+c:1,
+h:"Updates often repair weaknesses discovered after software is released.",
+e:"Software updates can address security issues, bugs, compatibility and performance."
+},
 
-    {
-        question: "Which Indian space mission studied the Sun from the L1 point?",
-        options: ["Chandrayaan-3", "Aditya-L1", "Mangalyaan", "INSAT"],
-        answer: 1,
-        hint: "Its name is associated with the Sun."
-    },
+{
+q:"A person receives an OTP and shares it with someone claiming to be a bank employee. What is the main risk?",
+a:["The OTP can help the other person authenticate or authorize access","The phone will lose its battery","The OTP changes the person's username","The OTP improves the network speed"],
+c:0,
+h:"An OTP is intended to verify a transaction or identity.",
+e:"Sharing an OTP may allow another person to complete authentication or approve a transaction. Never share it."
+},
 
+{
+q:"What is the most important reason to keep a backup of important files?",
+a:["It makes the screen bigger","It helps recover data if the original files are lost or damaged","It prevents all malware","It permanently increases RAM"],
+c:1,
+h:"Think about accidental deletion, device failure or damage.",
+e:"Backups provide another copy of data that can be restored if the original is unavailable."
+},
 
-    // EVERYDAY TECHNOLOGY
+{
+q:"What does an algorithm represent?",
+a:["A step-by-step procedure for solving a problem","A physical computer component","A type of monitor","An internet connection"],
+c:0,
+h:"Think of a recipe or a sequence of instructions.",
+e:"An algorithm is a defined sequence of steps for solving a problem or completing a task."
+},
 
-    {
-        question: "Which component is often called the brain of a computer?",
-        options: ["Monitor", "CPU", "Keyboard", "Mouse"],
-        answer: 1,
-        hint: "It processes instructions."
-    },
+{
+q:"Why is a strong password usually better when it is long and unique?",
+a:["It is easier for strangers to guess","It reduces the chance of guessing and reuse-based attacks","It makes the computer faster","It removes the need for account security"],
+c:1,
+h:"Think about how many possibilities an attacker would have to consider.",
+e:"Long, unique passwords are harder to guess and prevent one leaked password from compromising multiple accounts."
+},
 
-    {
-        question: "What does WWW stand for?",
-        options: [
-            "World Wide Web",
-            "World Web Window",
-            "Wide World Wire",
-            "Web World Wide"
-        ],
-        answer: 0,
-        hint: "It is the system of webpages we access."
-    },
+{
+q:"What is the main advantage of using open-source software?",
+a:["Its source code is available for inspection and, under its licence, modification","It can never contain bugs","It always runs faster","It is always owned by one government"],
+c:0,
+h:"Think about access to the software's underlying code.",
+e:"Open-source licences allow access to source code and may permit modification and redistribution under specified conditions."
+},
 
-    {
-        question: "Which of these is a web browser?",
-        options: ["Microsoft Word", "Google Chrome", "Windows", "Bluetooth"],
-        answer: 1,
-        hint: "You use it to visit websites."
-    },
+{
+q:"What is the purpose of a CAPTCHA on a website?",
+a:["To help distinguish human users from automated activity","To increase computer storage","To replace passwords completely","To compress images"],
+c:0,
+h:"Websites use it to reduce automated abuse.",
+e:"CAPTCHAs are designed to help identify or limit automated interactions."
+},
 
-    {
-        question: "What does RAM mainly do?",
-        options: [
-            "Stores data temporarily for active tasks",
-            "Prints documents",
-            "Connects a computer to Wi-Fi",
-            "Permanently stores all files"
-        ],
-        answer: 0,
-        hint: "It helps the computer work with information currently in use."
-    },
+{
+q:"Why can an application request access to your microphone even when you are not making a call?",
+a:["It may use the microphone for voice features or other functions","The microphone is required to charge the phone","All applications need microphone access","The microphone controls the Wi-Fi"],
+c:0,
+h:"Consider features such as voice input, recording or voice search.",
+e:"Applications may request microphone access for features. Permissions should be reviewed and limited when unnecessary."
+},
 
-    {
-        question: "Which technology is commonly used for short-range wireless connections?",
-        options: ["Bluetooth", "Ethernet", "HDMI", "VGA"],
-        answer: 0,
-        hint: "Wireless headphones commonly use it."
-    },
+{
+q:"What is the main purpose of encryption?",
+a:["To make data unreadable to unauthorized people without the appropriate key","To increase the size of a monitor","To automatically remove every virus","To create internet connections"],
+c:0,
+h:"It transforms information into a protected form.",
+e:"Encryption transforms readable data into a form that requires a suitable key to decrypt."
+},
 
-    {
-        question: "What is cloud computing?",
-        options: [
-            "Weather prediction",
-            "Using computing services over the internet",
-            "A computer screen",
-            "A physical storage box"
-        ],
-        answer: 1,
-        hint: "Your files and services can be accessed online."
-    },
+{
+q:"A video is edited to make a real person appear to say something they never said. What technology may have been used?",
+a:["Deepfake technology","DNS","RAM","Bluetooth"],
+c:0,
+h:"Think about AI-generated or altered media.",
+e:"Deepfakes use AI techniques to create or alter audio, video or images to imitate real people."
+},
 
-    {
-        question: "Which technology allows you to tap a compatible phone or card for contactless payments?",
-        options: ["NFC", "VGA", "FTP", "BIOS"],
-        answer: 0,
-        hint: "It works through very short-range wireless communication."
-    },
+{
+q:"Why is public Wi-Fi not automatically safe for every online activity?",
+a:["Public networks can be poorly secured or manipulated","Wi-Fi cannot carry data","Public networks always delete passwords","Every public Wi-Fi connection is encrypted"],
+c:0,
+h:"Think about who controls the network and whether the connection is protected.",
+e:"Public networks may have security weaknesses. Use HTTPS, avoid sensitive activities on untrusted networks and keep devices updated."
+},
 
+{
+q:"What is the role of a database in an application?",
+a:["Organizing, storing and retrieving structured information","Increasing screen resolution","Replacing the processor","Connecting a monitor to a keyboard"],
+c:0,
+h:"Think about how apps manage users, records and information.",
+e:"Databases help applications store, organize, query and manage information."
+},
 
-    // CYBERSECURITY
+{
+q:"Why might an app work offline but some of its features stop working?",
+a:["Some features rely on servers or internet connectivity","The phone stops being a phone","The screen loses its pixels","Apps cannot work offline"],
+c:0,
+h:"Think about which features are stored on the device and which rely on online services.",
+e:"Offline features may be available locally, while cloud-based features require a network connection."
+},
 
-    {
-        question: "What is phishing?",
-        options: [
-            "A computer cleaning method",
-            "A type of printer",
-            "An attempt to trick people into revealing information",
-            "A programming language"
-        ],
-        answer: 2,
-        hint: "It often involves fake emails or messages."
-    },
+{
+q:"What does machine learning generally allow a computer system to do?",
+a:["Learn patterns from data to make predictions or decisions","Physically repair computers","Automatically increase RAM","Replace all programming languages"],
+c:0,
+h:"Instead of being given every rule explicitly, the system learns patterns from examples.",
+e:"Machine learning uses data to train models that can identify patterns and perform tasks such as classification or prediction."
+},
 
-    {
-        question: "You receive a message saying your bank account will be blocked unless you click a link. What should you do?",
-        options: [
-            "Click it immediately",
-            "Forward it to everyone",
-            "Verify it through the bank's official channel",
-            "Share your password"
-        ],
-        answer: 2,
-        hint: "Don't trust unexpected messages automatically."
-    },
-
-    {
-        question: "What is the safest password practice?",
-        options: [
-            "Using your name",
-            "Using 123456",
-            "Using unique and strong passwords",
-            "Using the same password everywhere"
-        ],
-        answer: 2,
-        hint: "Avoid easily guessed passwords and reuse."
-    },
-
-    {
-        question: "What is the purpose of a firewall?",
-        options: [
-            "Make a screen brighter",
-            "Monitor and control network traffic",
-            "Increase keyboard speed",
-            "Store photographs"
-        ],
-        answer: 1,
-        hint: "It helps protect network connections."
-    },
-
-    {
-        question: "Which is an example of two-factor authentication?",
-        options: [
-            "Using only a username",
-            "Using the same password twice",
-            "Password plus a verification code",
-            "Turning off Wi-Fi"
-        ],
-        answer: 2,
-        hint: "It requires two forms of verification."
-    },
-
-
-    // AI & DIGITAL KNOWLEDGE
-
-    {
-        question: "Which of these is an example of generative AI?",
-        options: [
-            "A tool that generates images from text",
-            "A wall clock",
-            "A USB cable",
-            "A basic calculator"
-        ],
-        answer: 0,
-        hint: "It can create new content."
-    },
-
-    {
-        question: "Which number system uses only 0 and 1?",
-        options: ["Decimal", "Roman", "Binary", "Octal"],
-        answer: 2,
-        hint: "Computers use this system to represent digital information."
-    },
-
-    {
-        question: "What can a QR code commonly contain?",
-        options: [
-            "A link or encoded information",
-            "Computer RAM",
-            "A battery",
-            "A Wi-Fi antenna"
-        ],
-        answer: 0,
-        hint: "You scan it using a camera."
-    },
-
-    {
-        question: "What is the main job of a router?",
-        options: [
-            "Print documents",
-            "Direct network traffic",
-            "Edit videos",
-            "Store passwords"
-        ],
-        answer: 1,
-        hint: "It helps devices connect and communicate over networks."
-    },
-
-    {
-        question: "Which file format is commonly used to share documents while preserving their layout?",
-        options: [".mp3", ".jpg", ".pdf", ".exe"],
-        answer: 2,
-        hint: "It stands for Portable Document Format."
-    }
+{
+q:"What is the main reason for using a version control system such as Git?",
+a:["Track changes to files and help manage different versions of a project","Make computers waterproof","Replace a web browser","Automatically create internet connections"],
+c:0,
+h:"Think about how developers keep track of code changes and collaborate.",
+e:"Git records changes, helps manage project history and supports collaboration between developers."
+}
 
 ];
 
-
-// ========================================
-// GAME VARIABLES
-// ========================================
-
-let gameQuestions = [];
+let questions = [];
 let currentQuestion = 0;
 let score = 0;
 let answered = false;
+let used = { fifty:false, hint:false, audience:false };
 
-let fiftyUsed = false;
-let hintUsed = false;
-let audienceUsed = false;
-
-
-// ========================================
-// START GAME
-// ========================================
+function shuffle(arr) {
+    let a = [...arr];
+    for(let i = a.length-1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i+1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
 
 function startGame() {
-
-    gameQuestions = [...questions];
-
-    // Shuffle the questions
-    for (let i = gameQuestions.length - 1; i > 0; i--) {
-
-        const j = Math.floor(Math.random() * (i + 1));
-
-        [gameQuestions[i], gameQuestions[j]] =
-        [gameQuestions[j], gameQuestions[i]];
-
-    }
-
-    // Select 15 questions
-    gameQuestions = gameQuestions.slice(0, 15);
-
+    questions = shuffle(bank).slice(0,15);
     currentQuestion = 0;
     score = 0;
-    answered = false;
-
-    fiftyUsed = false;
-    hintUsed = false;
-    audienceUsed = false;
+    used = { fifty:false, hint:false, audience:false };
 
     document.getElementById("startScreen").classList.add("hidden");
     document.getElementById("resultScreen").classList.add("hidden");
     document.getElementById("quizScreen").classList.remove("hidden");
 
     loadQuestion();
-
 }
 
-
-// ========================================
-// LOAD QUESTION
-// ========================================
-
 function loadQuestion() {
-
     answered = false;
+    const q = questions[currentQuestion];
 
-    const q = gameQuestions[currentQuestion];
-
-    document.getElementById("questionCount").textContent =
-    (currentQuestion + 1) + "/15";
+    document.getElementById("counter").textContent =
+        `QUESTION ${currentQuestion+1} / 15`;
 
     document.getElementById("score").textContent = score;
 
-    document.getElementById("correctCount").textContent = score;
+    document.getElementById("progress").style.width =
+        ((currentQuestion)/15*100) + "%";
 
-    document.getElementById("progressBar").style.width =
-    (currentQuestion / 15) * 100 + "%";
+    document.getElementById("question").textContent = q.q;
 
-    document.getElementById("questionNumber").textContent =
-    "QUESTION " + String(currentQuestion + 1).padStart(2, "0");
-
-    document.getElementById("questionText").textContent =
-    q.question;
-
-    document.getElementById("feedback").classList.add("hidden");
-
-    document.getElementById("hintBox").classList.add("hidden");
-
-    document.getElementById("voteBox").classList.add("hidden");
+    document.getElementById("feedback").className = "feedback";
+    document.getElementById("feedback").textContent = "";
 
     document.getElementById("nextBtn").classList.add("hidden");
 
-    document.getElementById("fiftyBtn").disabled = fiftyUsed;
-    document.getElementById("hintBtn").disabled = hintUsed;
-    document.getElementById("audienceBtn").disabled = audienceUsed;
-
-    const container = document.getElementById("optionsContainer");
-
-    container.innerHTML = "";
-
-    q.options.forEach((option, index) => {
-
-        const button = document.createElement("button");
-
-        button.className = "option";
-
-        button.innerHTML =
-        "<b>" + String.fromCharCode(65 + index) + ".</b> " + option;
-
-        button.onclick = () => selectAnswer(index);
-
-        button.dataset.index = index;
-
-        container.appendChild(button);
-
+    ["fiftyBtn","hintBtn","audienceBtn"].forEach(id=>{
+        document.getElementById(id).disabled = used[id.replace("Btn","")];
     });
 
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    q.a.forEach((text,i)=>{
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.id = "option"+i;
+
+        btn.innerHTML = `
+            <span class="letter">${String.fromCharCode(65+i)}</span>
+            <span>${text}</span>
+        `;
+
+        btn.onclick = ()=>selectAnswer(i);
+        options.appendChild(btn);
+    });
 }
 
-
-// ========================================
-// SELECT ANSWER
-// ========================================
-
 function selectAnswer(index) {
-
-    if (answered) return;
+    if(answered) return;
 
     answered = true;
 
-    const q = gameQuestions[currentQuestion];
-
+    const q = questions[currentQuestion];
     const buttons = document.querySelectorAll(".option");
+
+    buttons.forEach((btn,i)=>{
+        btn.disabled = true;
+
+        if(i === q.c) {
+            btn.classList.add("correct");
+        }
+
+        if(i === index && i !== q.c) {
+            btn.classList.add("wrong");
+        }
+    });
 
     const feedback = document.getElementById("feedback");
 
-    buttons.forEach(button => {
-        button.disabled = true;
-    });
-
-    if (index === q.answer) {
-
+    if(index === q.c) {
         score++;
-
-        buttons[index].classList.add("correct");
-
-        feedback.className = "feedback correct-feedback";
-
-        feedback.textContent = "✓ CORRECT! Great job!";
-
+        feedback.className = "feedback show good";
+        feedback.innerHTML = "✓ Correct! &nbsp; " + q.e;
     } else {
-
-        buttons[index].classList.add("wrong");
-
-        buttons[q.answer].classList.add("correct");
-
-        feedback.className = "feedback wrong-feedback";
-
-        feedback.textContent =
-        "✗ WRONG! The correct answer is: " + q.options[q.answer];
-
+        feedback.className = "feedback show bad";
+        feedback.innerHTML = "✕ Incorrect. &nbsp; " + q.e;
     }
-
-    feedback.classList.remove("hidden");
 
     document.getElementById("score").textContent = score;
 
-    document.getElementById("correctCount").textContent = score;
-
-    document.getElementById("progressBar").style.width =
-    ((currentQuestion + 1) / 15) * 100 + "%";
+    document.getElementById("progress").style.width =
+        ((currentQuestion+1)/15*100) + "%";
 
     document.getElementById("nextBtn").classList.remove("hidden");
-
 }
-
-
-// ========================================
-// NEXT QUESTION
-// ========================================
-
-function nextQuestion() {
-
-    currentQuestion++;
-
-    if (currentQuestion >= 15) {
-
-        showResult();
-
-    } else {
-
-        loadQuestion();
-
-    }
-
-}
-
-
-// ========================================
-// 50:50 LIFELINE
-// ========================================
 
 function useFifty() {
+    if(used.fifty || answered) return;
 
-    if (fiftyUsed || answered) return;
-
-    fiftyUsed = true;
-
+    used.fifty = true;
     document.getElementById("fiftyBtn").disabled = true;
 
-    const q = gameQuestions[currentQuestion];
+    const q = questions[currentQuestion];
+    let removed = 0;
 
-    const buttons = document.querySelectorAll(".option");
-
-    let incorrectOptions = [];
-
-    q.options.forEach((option, index) => {
-
-        if (index !== q.answer) {
-            incorrectOptions.push(index);
+    for(let i=0;i<4;i++) {
+        if(i !== q.c && removed < 2) {
+            document.getElementById("option"+i).classList.add("removed");
+            removed++;
         }
+    }
 
-    });
-
-    // Shuffle incorrect choices
-    incorrectOptions.sort(() => Math.random() - 0.5);
-
-    // Hide two incorrect options
-    incorrectOptions.slice(0, 2).forEach(index => {
-
-        buttons[index].classList.add("removed");
-
-        buttons[index].disabled = true;
-
-    });
-
+    showLifeline("50:50 used. Two incorrect options have been removed.");
 }
-
-
-// ========================================
-// HINT LIFELINE
-// ========================================
 
 function useHint() {
+    if(used.hint || answered) return;
 
-    if (hintUsed || answered) return;
-
-    hintUsed = true;
-
+    used.hint = true;
     document.getElementById("hintBtn").disabled = true;
 
-    const q = gameQuestions[currentQuestion];
-
-    const hintBox = document.getElementById("hintBox");
-
-    hintBox.textContent = "💡 HINT: " + q.hint;
-
-    hintBox.classList.remove("hidden");
-
+    showLifeline("💡 Hint: " + questions[currentQuestion].h);
 }
-
-
-// ========================================
-// AUDIENCE LIFELINE
-// ========================================
 
 function useAudience() {
+    if(used.audience || answered) return;
 
-    if (audienceUsed || answered) return;
-
-    audienceUsed = true;
-
+    used.audience = true;
     document.getElementById("audienceBtn").disabled = true;
 
-    const q = gameQuestions[currentQuestion];
+    const q = questions[currentQuestion];
+    const correct = Math.floor(Math.random()*26)+55;
+    let remaining = 100-correct;
+    let votes = [0,0,0,0];
 
-    let votes = [0, 0, 0, 0];
+    votes[q.c] = correct;
 
-    // Generate simulated audience votes
-    let remaining = 100;
+    let wrongOptions = [0,1,2,3].filter(i=>i!==q.c);
 
-    for (let i = 0; i < 3; i++) {
-
-        votes[i] = Math.floor(Math.random() * remaining);
-
-        remaining -= votes[i];
-
+    for(let i=0;i<2;i++) {
+        let val = Math.floor(Math.random()*(remaining+1));
+        votes[wrongOptions[i]] = val;
+        remaining -= val;
     }
 
-    votes[3] = remaining;
+    votes[wrongOptions[2]] = remaining;
 
-    // Often, but not always, favour the correct answer
-    if (Math.random() > 0.25) {
+    let text = "👥 Audience poll: ";
 
-        votes[q.answer] = Math.max(
-            votes[q.answer],
-            35 + Math.floor(Math.random() * 40)
-        );
-
-        let totalOther = votes.reduce((sum, value, index) =>
-        index === q.answer ? sum : sum + value, 0);
-
-        if (totalOther > 0) {
-
-            votes.forEach((value, index) => {
-
-                if (index !== q.answer) {
-
-                    votes[index] = Math.floor(
-                        value / totalOther *
-                        (100 - votes[q.answer])
-                    );
-
-                }
-
-            });
-
-        }
-
-    }
-
-    // Ensure total equals 100
-    let total = votes.reduce((a, b) => a + b, 0);
-
-    if (total !== 100) {
-        votes[0] += 100 - total;
-    }
-
-    const voteBox = document.getElementById("voteBox");
-
-    voteBox.innerHTML = "<h3>📊 AUDIENCE VOTE</h3>";
-
-    votes.forEach((vote, index) => {
-
-        voteBox.innerHTML += `
-            <div class="vote-row">
-                <span>${String.fromCharCode(65 + index)}. ${q.options[index]}</span>
-                <span>${vote}%</span>
-            </div>
-
-            <div class="vote-track">
-                <div class="vote-fill" style="width:${vote}%"></div>
-            </div>
-        `;
-
+    votes.forEach((v,i)=>{
+        text += `${String.fromCharCode(65+i)}: ${v}% `;
     });
 
-    voteBox.classList.remove("hidden");
-
+    showLifeline(text);
 }
 
+function showLifeline(text) {
+    const feedback = document.getElementById("feedback");
+    feedback.className = "feedback show neutral";
+    feedback.textContent = text;
+}
 
-// ========================================
-// RESULTS
-// ========================================
+function nextQuestion() {
+    currentQuestion++;
 
-function showResult() {
+    if(currentQuestion >= 15) {
+        endGame();
+    } else {
+        loadQuestion();
+    }
+}
 
+function endGame() {
     document.getElementById("quizScreen").classList.add("hidden");
-
     document.getElementById("resultScreen").classList.remove("hidden");
 
-    document.getElementById("finalScore").textContent =
-    score + "/15";
+    document.getElementById("finalScore").textContent = score;
 
-    const title = document.getElementById("resultTitle");
+    let emoji, title, message;
 
-    const message = document.getElementById("resultMessage");
-
-    const description = document.getElementById("resultDescription");
-
-    const icon = document.getElementById("resultIcon");
-
-    if (score >= 13) {
-
-        title.textContent = "YOU PASSED!";
-
-        message.textContent = "🏆 TECH MASTER!";
-
-        description.textContent =
-        "Amazing! You have a great understanding of technology. " +
-        "Welcome to the Tech Master club!";
-
-        icon.textContent = "🏆";
-
-    } else if (score >= 7) {
-
-        title.textContent = "ALMOST THERE!";
-
-        message.textContent = "⚡ GOOD ATTEMPT!";
-
-        description.textContent =
-        "You did well! You are getting closer to becoming a Tech Master. " +
-        "Try again and reach the passing score!";
-
-        icon.textContent = "⚡";
-
+    if(score >= 13) {
+        emoji = "🏆";
+        title = "TECH CHAMPION!";
+        message = "Outstanding! You passed the Tech Challenge. You really know your technology!";
+    } else if(score >= 7) {
+        emoji = "⚡";
+        title = "ALMOST THERE!";
+        message = "Good attempt! You have a solid start. Keep exploring and learning!";
     } else {
-
-        title.textContent = "CHALLENGE FAILED!";
-
-        message.textContent = "💻 KEEP LEARNING!";
-
-        description.textContent =
-        "Technology is always evolving. " +
-        "Try again and beat your score!";
-
-        icon.textContent = "💻";
-
+        emoji = "🧩";
+        title = "CHALLENGE FAILED!";
+        message = "That was a tough round! Technology has more surprises. Try another round!";
     }
 
+    document.getElementById("resultEmoji").textContent = emoji;
+    document.getElementById("resultTitle").textContent = title;
+    document.getElementById("resultMessage").textContent = message;
 }
 
 </script>
-
 </body>
 </html>
